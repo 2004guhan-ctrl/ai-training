@@ -1,0 +1,38 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.DataFrame({
+    "id": [1, 2, 3, 4, 5, 6, 7, 8],
+    "department": [
+        "Sales", "Engineering", "Sales", "HR",
+        "Engineering", "HR", "Sales", "Engineering"
+    ],
+    "salary": [48000, 72000, 51000, 45000, 76000, 47000, 53000, 80000],
+})
+plt.figure(figsize=(7, 5))
+
+for dept in df["department"].unique():
+    dept_data = df[df["department"] == dept]
+    plt.scatter(
+        dept_data["id"],
+        dept_data["salary"],
+        label=dept,
+    )
+plt.title("Employee ID vs Salary")
+plt.xlabel("Employee ID")
+plt.ylabel("Salary")
+plt.legend(title="Department")
+plt.tight_layout()
+plt.savefig("scatter_plot.png")
+plt.show()
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+sales = [12, 15, 14, 18, 22, 25]
+plt.figure(figsize=(7, 5))
+plt.plot(months, sales, marker="o", label="Monthly Sales")
+plt.title("Monthly Sales (Jan to Jun)")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("line_chart.png")
+plt.show()
